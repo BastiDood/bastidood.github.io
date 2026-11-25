@@ -1,6 +1,5 @@
 ---
 import { type CollectionEntry, render } from 'astro:content';
-import { format } from 'date-fns';
 import { tv } from 'tailwind-variants';
 
 import Card from '#components/card.astro';
@@ -28,8 +27,13 @@ const milestone = Astro.props;
 const { Content } = await render(milestone);
 
 const { badge, date } = milestone.data;
-const start = format(date.start, 'MMMM yyyy');
-const end = date.end instanceof Date ? format(date.end, 'MMMM yyyy') : null;
+const monthYear = new Intl.DateTimeFormat('en-US', {
+	month: 'long',
+	year: 'numeric',
+	timeZone: 'UTC',
+});
+const start = monthYear.format(date.start);
+const end = date.end instanceof Date ? monthYear.format(date.end) : null;
 const styles = milestoneBody({ hasBadge: typeof badge !== 'undefined' });
 ---
 

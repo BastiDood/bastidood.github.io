@@ -9,13 +9,32 @@ const { date } = Astro.props;
 <time datetime={date.toISOString()}></time>
 
 <script>
-	import { format } from 'date-fns';
+	const longDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' });
+	const ordinal = new Intl.PluralRules('en-US', { type: 'ordinal' });
+
+	function ordinalSuffix(day: number) {
+		switch (ordinal.select(day)) {
+			case 'one':
+				return 'st';
+			case 'two':
+				return 'nd';
+			case 'few':
+				return 'rd';
+			default:
+				return 'th';
+		}
+	}
 
 	function renderDates() {
 		for (const time of document.querySelectorAll('time[datetime]')) {
 			if (!(time instanceof HTMLTimeElement))
 				throw new Error('A time[datetime] selector returned a non-time element');
-			time.textContent = format(new Date(time.dateTime), 'PPP');
+			time.textContent = longDate
+				.formatToParts(new Date(time.dateTime))
+				.map(({ type, value }) =>
+					type === 'day' ? `${value}${ordinalSuffix(Number(value))}` : value,
+				)
+				.join('');
 		}
 	}
 

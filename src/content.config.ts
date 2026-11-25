@@ -1,11 +1,10 @@
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { defineCollection, reference } from 'astro:content';
-import { parseISO } from 'date-fns';
 
 const yearMonthSchema = z
 	.string()
-	.transform(value => parseISO(value))
+	.transform(value => new Date(value))
 	.pipe(z.date());
 
 const series = defineCollection({
