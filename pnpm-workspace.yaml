@@ -3,7 +3,9 @@ autoDedupe: true
 allowBuilds:
   core-js: false
 
-catalogPrune: true
+catalog:
+  unused: prune
+  entries: {}
 
 engineStrict: true
 
@@ -14,6 +16,10 @@ minimumReleaseAgeExclude:
   - '@bastidood/*'
 
 minimumReleaseAgeStrict: true
+
+permissions:
+  posthog-js:
+    skills: false
 
 saveTypes: true
 
