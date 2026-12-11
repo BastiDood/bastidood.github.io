@@ -40,12 +40,14 @@ export async function buildRssFeed({
 			'@_type': 'application/rss+xml',
 		},
 	};
-	const dateData =
-		typeof lastBuildDate === 'undefined' ? {} : { lastBuildDate: lastBuildDate.toUTCString() };
 	return await rss({
 		...options,
 		site: pageUrl,
 		xmlns: { ...xmlns, atom: 'http://www.w3.org/2005/Atom' },
-		customData: buildXml({ ...channelData, ...dateData }),
+		customData: buildXml(
+			typeof lastBuildDate === 'undefined'
+				? channelData
+				: { ...channelData, lastBuildDate: lastBuildDate.toUTCString() },
+		),
 	});
 }
