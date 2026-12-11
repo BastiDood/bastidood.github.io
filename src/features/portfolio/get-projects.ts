@@ -2,6 +2,7 @@ import { getEntries, type ReferenceDataEntry } from 'astro:content';
 
 export async function getProjects() {
 	return await getEntries([
+		{ collection: 'projects', id: 'ascendo' },
 		{ collection: 'projects', id: 'spectro' },
 		{ collection: 'projects', id: 'drap' },
 		{ collection: 'projects', id: 'hotspotter' },

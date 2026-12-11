@@ -1,0 +1,21 @@
+---
+title: 'Ascendo: Offline Evaluations for Claude Code and Codex Plugins'
+description: 'Ascendo is a harness-agnostic offline evaluation framework for statistically significant results. It runs each case with and without a Claude Code or Codex plugin. Each verdict then tests whether the change in score exceeds the noise between runs.'
+technologies: ['git', 'nodejs', 'typescript', 'html', 'css', 'tailwind']
+---
+
+import ProjectImage from '#components/optimized-picture.astro';
+import preview from './assets/ascendo.webp';
+
+[Ascendo](https://ascendo.run/) is a harness-agnostic [open-source](https://github.com/BastiDood/ascendo) offline evaluation framework for statistically significant results. It runs each case with and without a [Claude Code](https://code.claude.com/docs/en/agent-sdk/overview) or [Codex](https://learn.chatgpt.com/docs/codex-sdk) plugin. Each verdict then tests whether the change in score exceeds the noise between runs. Otherwise, the verdict is `INCONCLUSIVE`.
+
+Most eval harnesses compare pass counts and mean scores against fixed thresholds. None of them tests whether a change in score exceeds the noise of a nondeterministic agent. Agents then loop on feedback that model variance alone explains. That loop wastes time and tokens on nothing-burgers.
+
+Ascendo splits the cases into two roles. Targets check that a plugin helps. Canaries check that it breaks nothing that already worked. A committed pin lets CI catch improvements and regressions per role. It also separates a plugin regression from an update of the agent runtime (e.g., a new model). To keep feedback loops tight, each run records which parts of the plugin it read. A later run reuses the stored runs of a case until one of those parts changes.
+
+<div class="mx-auto max-w-3xl">
+	<ProjectImage
+		src={preview}
+		alt="Ascendo link preview with a sample report of improved targets and sustained canaries"
+	/>
+</div>
