@@ -32,6 +32,7 @@ export default defineConfig({
 			include: {
 				devicon: [
 					'android',
+					'astro',
 					'c',
 					'capacitor',
 					'cmake',

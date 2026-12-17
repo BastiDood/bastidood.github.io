@@ -53,6 +53,7 @@ const arbitrumLogo = new IconTechnologyLogo({
 	label: 'Arbitrum',
 	icon: 'token-branded:arbitrum-one',
 });
+const astroLogo = new IconTechnologyLogo({ label: 'Astro', icon: 'devicon:astro' });
 const capacitorLogo = new IconTechnologyLogo({ label: 'Capacitor', icon: 'devicon:capacitor' });
 const cLogo = new IconTechnologyLogo({ label: 'C', icon: 'devicon:c' });
 const cmakeLogo = new IconTechnologyLogo({ label: 'CMake', icon: 'devicon:cmake' });
@@ -132,6 +133,7 @@ export const proficiencyGroups = [
 		svelteLogo,
 		reactLogo,
 		solidLogo,
+		astroLogo,
 		tailwindLogo,
 		tokioLogo,
 		espressifLogo,
@@ -169,6 +171,7 @@ export const projectTechnologyLogos = {
 	anchor: anchorLogo,
 	android: androidLogo,
 	arbitrum: arbitrumLogo,
+	astro: astroLogo,
 	capacitor: capacitorLogo,
 	cmake: cmakeLogo,
 	cpp: cppLogo,
@@ -188,6 +191,7 @@ export const projectTechnologyLogos = {
 	python: pythonLogo,
 	rust: rustLogo,
 	solana: solanaLogo,
+	solidjs: solidLogo,
 	solidity: solidityLogo,
 	svelte: svelteLogo,
 	tailwind: tailwindLogo,
